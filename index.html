@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grimnora - Premium Virtual Social Club</title>
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <meta name="description" content="Grimnora offers exclusive virtual social experiences for adults seeking premium digital entertainment in a secure environment.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --deep-purple: #1A1A2E;           /* Deep Purple */
+            --royal-blue: #16213E;            /* Royal Blue */
+            --violet: #4A1E91;                /* Violet */
+            --lavender: #8B5FBF;              /* Lavender */
+            --light-lavender: #D8BFD8;        /* Light Lavender */
+            --midnight: #0F0F1B;              /* Midnight */
+            --gradient-primary: linear-gradient(135deg, var(--violet) 0%, var(--lavender) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--lavender) 0%, var(--light-lavender) 100%);
+            --gradient-dark: linear-gradient(135deg, #0F0F1B 0%, #1A1A2E 100%);
+            --shadow-purple: 0 6px 24px rgba(74, 30, 145, 0.3);
+            --shadow-lavender: 0 6px 24px rgba(139, 95, 191, 0.3);
+            --shadow-dark: 0 12px 36px rgba(0, 0, 0, 0.6);
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+         }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--light-lavender);
+            background-color: var(--midnight);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Age Disclaimer */
+        .age-notice {
+            background: var(--gradient-secondary);
+            color: var(--midnight);
+            text-align: center;
+            padding: 10px 0;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(26, 26, 46, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        header.scrolled {
+            top: 0;
+            background-color: rgba(26, 26, 46, 0.95);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--lavender);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .logo-img {
+            width: 46px;
+            height: 46px;
+            margin-right: 14px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-img::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: var(--violet);
+            border-radius: 50%;
+            top: 6px;
+            left: 6px;
+            opacity: 0.8;
+        }
+
+        .logo-img::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--lavender);
+            border-radius: 50%;
+            bottom: 6px;
+            right: 6px;
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 36px;
+        }
+
+        .nav-link {
+            color: var(--light-lavender);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .nav-link:hover {
+            color: var(--lavender);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-lavender);
+            font-size: 1.6rem;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: left;
+            overflow: hidden;
+            padding-top: 40px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-dark);
+            opacity: 0.92;
+            z-index: -1;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+        }
+
+         .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            z-index: 2;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-heading {
+            font-size: 4.2rem;
+            font-weight: 800;
+            margin-bottom: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2.4px;
+            text-shadow: 0 0 20px rgba(74, 30, 145, 0.5);
+            animation: pulse 2.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { text-shadow: 0 0 15px rgba(74, 30, 145, 0.5); }
+            to { text-shadow: 0 0 25px rgba(74, 30, 145, 0.8), 0 0 40px rgba(139, 95, 191, 0.6); }
+        }
+
+        .hero-subheading {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            color: var(--light-lavender);
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--midnight);
+            box-shadow: var(--shadow-purple);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 36px rgba(74, 30, 145, 0.45);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--lavender);
+            border: 2px solid var(--lavender);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(139, 95, 191, 0.12);
+            transform: translateY(-4px);
+        }
+
+        /* Floating Animation Elements */
+        .floating-items {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .floating-item {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: floatAnimation 18s infinite linear;
+        }
+
+        .floating-item:nth-child(1) {
+            top: 22%;
+            left: 12%;
+            width: 34px;
+            height: 34px;
+            animation-duration: 22s;
+        }
+
+        .floating-item:nth-child(2) {
+            top: 62%;
+            left: 82%;
+            width: 18px;
+            height: 18px;
+            animation-duration: 28s;
+            animation-delay: 2.5s;
+        }
+
+        .floating-item:nth-child(3) {
+            top: 42%;
+            left: 64%;
+            width: 28px;
+            height: 28px;
+            animation-duration: 20s;
+            animation-delay: 1.2s;
+        }
+
+        .floating-item:nth-child(4) {
+            top: 72%;
+            left: 32%;
+            width: 22px;
+            height: 22px;
+            animation-duration: 25s;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-24px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 110px 0;
+            position: relative;
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 5px;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+        }
+
+        /* About Section (Moved to top as requested) */
+        .about-section {
+            background-color: var(--midnight);
+        }
+
+        .about-container {
+            max-width: 840px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            margin-bottom: 2.2rem;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--light-lavender);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 36px;
+            margin-top: 45px;
+        }
+
+        .team-member {
+            text-align: center;
+            background: var(--royal-blue);
+            padding: 36px 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-dark);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(74, 30, 145, 0.15);
+        }
+
+        .team-member:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-purple);
+        }
+
+        .team-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: white;
+        }
+
+        .team-member h4 {
+            color: var(--lavender);
+            margin-bottom: 8px;
+        }
+
+        .team-member p {
+            color: var(--light-lavender);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--royal-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.04"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="40" fill="%234A1E91" /></pattern></defs><rect width="100" height="100" fill="url(%23grain)" /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .faq-container {
+            max-width: 840px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .faq-item {
+            margin-bottom: 24px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-dark);
+            background: var(--royal-blue);
+            border: 1px solid rgba(74, 30, 145, 0.15);
+        }
+
+        .faq-question {
+            padding: 24px;
+            background: var(--royal-blue);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+            color: var(--light-lavender);
+        }
+
+        .faq-question:hover {
+            background: rgba(74, 30, 145, 0.08);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--violet);
+        }
+
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: var(--midnight);
+            color: var(--light-lavender);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 220px;
+            padding: 24px;
+        }
+
+        /* Features Section */
+        .features-section {
+            background-color: var(--royal-blue);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 36px;
+        }
+
+        .feature-card {
+            background: var(--midnight);
+            border-radius: var(--border-radius-lg);
+            padding: 45px 36px;
+            text-align: center;
+            box-shadow: var(--shadow-dark);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(74, 30, 145, 0.15);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-purple);
+            border-color: rgba(74, 30, 145, 0.35);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-title {
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+        }
+
+        .feature-card p {
+            color: var(--light-lavender);
+        }
+
+        /* Experiences Section */
+        .experiences-section {
+            background-color: var(--midnight);
+        }
+
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 36px;
+        }
+
+        .experience-card {
+            background: var(--royal-blue);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-dark);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(74, 30, 145, 0.15);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-purple);
+            border-color: rgba(74, 30, 145, 0.35);
+        }
+
+        .experience-image {
+            height: 220px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+        }
+
+        .experience-content {
+            padding: 28px;
+        }
+
+        .experience-title {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .experience-description {
+            color: var(--light-lavender);
+            margin-bottom: 24px;
+        }
+
+        .experience-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: var(--midnight);
+            font-weight: 600;
+        }
+
+        .experience-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-purple);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: var(--gradient-dark);
+            position: relative;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.04"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="%234A1E91" /></pattern></defs><rect width="100" height="100" fill="url(%23dots)" /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 36px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            background: rgba(26, 26, 46, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: var(--border-radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-dark);
+            border: 1px solid rgba(74, 30, 145, 0.15);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 24px;
+            position: relative;
+            color: var(--light-lavender);
+        }
+
+        .testimonial-text::before {
+            content: "";
+            font-size: 4.5rem;
+            position: absolute;
+            top: -24px;
+            left: -18px;
+            opacity: 0.2;
+            font-family: serif;
+            color: var(--violet);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .testimonial-author h4 {
+            margin-bottom: 6px;
+        }
+
+        .testimonial-author p {
+            color: var(--light-lavender);
+            font-size: 0.95rem;
+        }
+
+        .responsible-entertainment {
+            margin-top: 2.5rem;
+        }
+
+        .responsible-entertainment h5 {
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+
+        .responsible-logos {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .responsible-logos img {
+            border-radius: 5px;
+            height: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--royal-blue);
+            color: var(--light-lavender);
+            padding: 70px 0 36px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100' opacity='0.04'><defs><pattern id='lines' width='10' height='10' patternUnits='userSpaceOnUse'><line x1='0' y1='0' x2='10' y2='10' stroke='%234A1E91' stroke-width='0.5' /></pattern></defs><rect width='100' height='100' fill='url(%23lines)' /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--lavender);
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--light-lavender);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--lavender);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-lavender);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-primary);
+            color: var(--midnight);
+            transform: translateY(-3px);
+        }
+
+        .legal-notice {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--light-lavender);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-lavender);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 968px) {
+            .nav-menu {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-heading {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subheading {
+                font-size: 1.3rem;
+            }
+            
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 320px;
+            }
+            
+            .section-heading {
+                font-size: 2.4rem;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--royal-blue);
+                width: 100%;
+                height: 100vh;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+                padding: 100px 0 30px;
+                gap: 0;
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 18px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .floating-item {
+                display: none;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid, .experiences-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Age Disclaimer -->
+    <div class="age-notice">
+        <div class="container">
+            <p>GRIMNORA.XYZ IS A VIRTUAL SOCIAL CLUB - YOU MUST BE 18+ TO ACCESS OUR CONTENT</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-crown"></i>
+                </div>
+                GRIMNORA.XYZ
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="play.html" class="nav-link">Enter Now</a></li>
+                <li><a href="disclaimer.html" class="nav-link">Disclaimer</a></li>
+                <li><a href="terms.html" class="nav-link">Terms</a></li>
+                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background" aria-hidden="true"></div>
+        <div class="floating-items" aria-hidden="true">
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-heading">Elevate Your Digital Social Experience</h1>
+            <p class="hero-subheading">Grimnora.xyz provides premium virtual social interactions and exclusive entertainment crafted for discerning adult audiences.</p>
+            <div class="cta-container">
+                <a href="play.html" class="btn btn-primary">Start Your Adventure</a>
+                <a href="#features" class="btn btn-secondary">Discover More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Moved to top as requested) -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-heading">About Grimnora.xyz</h2>
+            <div class="about-container">
+                <p class="about-text">Grimnora.xyz was established by forward-thinking digital creators committed to developing engaging social environments that cultivate meaningful connections and premium entertainment. Our purpose is to deliver exceptional interactive experiences within a protected and conscientious digital space.</p>
+                <p class="about-text">We merge innovative technology with artistic vision to design memorable virtual journeys. Our passionate team consistently enhances our offerings while upholding the highest benchmarks of excellence and user contentment.</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h4>Sophia Williams</h4>
+                        <p>Creative Visionary</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4>Liam Thompson</h4>
+                        <p>Technical Director</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4>Emma Rodriguez</h4>
+                        <p>Design Specialist</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h4>Noah Parker</h4>
+                        <p>Security Architect</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2 class="section-heading">Common Inquiries</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is Grimnora.xyz free to join?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer complimentary access to our foundational experiences. Enhanced features and exclusive content may be accessible through optional membership levels.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does Grimnora protect my personal information?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We utilize industry-leading encryption protocols and stringent privacy measures to guarantee all user data remains entirely protected and private.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What platforms support your services?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our platform is comprehensively optimized for desktop systems, tablets, and mobile devices, providing a consistent experience across all your technology.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-heading">Platform Advantages</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt feature-icon"></i>
+                    <h3 class="feature-title">Protected Environment</h3>
+                    <p>All engagements are secured with sophisticated encryption, guaranteeing complete safety and confidentiality.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt feature-icon"></i>
+                    <h3 class="feature-title">Multi-Device Access</h3>
+                    <p>Seamless functionality across mobile, tablet, and desktop for a cohesive entertainment journey.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tachometer-alt feature-icon"></i>
+                    <h3 class="feature-title">Optimized Performance</h3>
+                    <p>Enhanced servers and cutting-edge technology provide a fluid, uninterrupted experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section class="experiences-section" id="experiences">
+                <div class="container">
+            <h2 class="section-heading">Exclusive Experiences</h2>
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <div class="experience-image"><i class="fas fa-vr-cardboard"></i></div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Virtual Lounges</h3>
+                        <p class="experience-description">Engage with others in vibrant virtual lounges designed for meaningful connections and immersive entertainment.</p>
+                        <a href="play.html" class="btn experience-btn">Explore Now</a>
+                    </div>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-image"><i class="fas fa-music"></i></div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Live Performances</h3>
+                        <p class="experience-description">Enjoy exclusive digital concerts and performances delivered by talented creators worldwide.</p>
+                        <a href="play.html" class="btn experience-btn">Join Events</a>
+                    </div>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-image"><i class="fas fa-users"></i></div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Community Events</h3>
+                        <p class="experience-description">Participate in interactive activities designed to foster friendships and collective enjoyment.</p>
+                        <a href="play.html" class="btn experience-btn">Be Part of It</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <h2 class="section-heading">What Our Members Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Grimnora.xyz transformed my weekends with its stunning virtual experiences. I love the sense of community here!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <h4>Amelia Johnson</h4>
+                            <p>Digital Explorer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The platform's security and immersive entertainment make it a unique and reliable digital space."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">D</div>
+                        <div>
+                            <h4>David Lee</h4>
+                            <p>Virtual Artist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"I appreciate the premium experiences offered here — truly one-of-a-kind virtual events every time!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div>
+                            <h4>Sophia Green</h4>
+                            <p>Tech Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                      
+        </div>
+    </section>
+      <center>
+
+        <div class="responsible-entertainment">
+                    <h5>Grimnora.xyz Commitment: Play Smart, Stay Safe</h5>
+                    <div class="responsible-logos">
+                        <a href="#" target="_blank">
+                            <img src="data:image/svg+xml;utf8,
+                            <svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'>
+                                <rect width='100' height='40' fill='%230A2E36' rx='5'/>
+                                <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle'
+                                font-family='Arial' font-size='10' fill='%2317BEBB'>Play Responsibly</text>
+                            </svg>" alt="Play Responsibly">
+                        </a>
+                        <a href="#" target="_blank">
+                            <img src="data:image/svg+xml;utf8,
+                            <svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'>
+                                <rect width='100' height='40' fill='%230A2E36' rx='5'/>
+                                <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle'
+                                font-family='Arial' font-size='10' fill='%2317BEBB'>18+ Only</text>
+                            </svg>" alt="18+ only">
+                        </a>
+                        <a href="#" target="_blank">
+                            <img src="data:image/svg+xml;utf8,
+                            <svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'>
+                                <rect width='100' height='40' fill='%230A2E36' rx='5'/>
+                                <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle'
+                                font-family='Arial' font-size='10' fill='%2317BEBB'>Data Privacy</text>
+                            </svg>" alt="Data Privacy">
+                        </a>
+                    </div>
+                </div>
+
+            </center><br>
+
+    <!-- Footer Section -->
+ <footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Brand Column -->
+            <div class="footer-column">
+                <h3 class="footer-logo">Grimnora.xyz</h3>
+                <p class="footer-description">
+                    Step into next-level social entertainment – immersive virtual experiences, creative expression, and global interactions tailored exclusively for adults.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="play.html">Play Now</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#experiences">Featured Activities</a></li>
+                    <li><a href="#features">Why Choose Us?</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal & Policies -->
+            <div class="footer-column">
+                <h3>Legal & Policies</h3>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="#">Responsible Entertainment</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li>Email: <a href="mailto:support@grimnora.xyz">support@grimnora.xyz</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Legal Notice -->
+        <div class="legal-notice">
+            <p><strong>Important:</strong> Grimnora.xyz is strictly for audiences aged 18+ only. Content is for entertainment purposes; no gambling or real-money transactions are involved. Play responsibly.</p>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 Grimnora.xyz. Premium Social Entertainment Experiences. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+    <script>
+        // Toggle FAQ answers
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const parent = item.parentNode;
+                parent.classList.toggle('active');
+            });
+        });
+
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Sticky header on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
+
+        

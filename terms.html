@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Grimnora.xyz Premium Virtual Social Club</title>
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <meta name="description" content="Terms of Service for Grimnora.xyz - Rules, user obligations, and rights for accessing our virtual social club platform.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Reuse the same styling from disclaimer page -->
+   
+    <style>
+
+        :root {
+            --deep-purple: #1A1A2E;           /* Deep Purple */
+            --royal-blue: #16213E;            /* Royal Blue */
+            --violet: #4A1E91;                /* Violet */
+            --lavender: #8B5FBF;              /* Lavender */
+            --light-lavender: #D8BFD8;        /* Light Lavender */
+            --midnight: #0F0F1B;              /* Midnight */
+            --gradient-primary: linear-gradient(135deg, var(--violet) 0%, var(--lavender) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--lavender) 0%, var(--light-lavender) 100%);
+            --gradient-dark: linear-gradient(135deg, #0F0F1B 0%, #1A1A2E 100%);
+            --shadow-purple: 0 6px 24px rgba(74, 30, 145, 0.3);
+            --shadow-lavender: 0 6px 24px rgba(139, 95, 191, 0.3);
+            --shadow-dark: 0 12px 36px rgba(0, 0, 0, 0.6);
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+         }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--light-lavender);
+            background-color: var(--midnight);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Age Disclaimer */
+        .age-notice {
+            background: var(--gradient-secondary);
+            color: var(--midnight);
+            text-align: center;
+            padding: 10px 0;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(26, 26, 46, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        header.scrolled {
+            top: 0;
+            background-color: rgba(26, 26, 46, 0.95);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--lavender);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .logo-img {
+            width: 46px;
+            height: 46px;
+            margin-right: 14px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-img::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: var(--violet);
+            border-radius: 50%;
+            top: 6px;
+            left: 6px;
+            opacity: 0.8;
+        }
+
+        .logo-img::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--lavender);
+            border-radius: 50%;
+            bottom: 6px;
+            right: 6px;
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 36px;
+        }
+
+        .nav-link {
+            color: var(--light-lavender);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .nav-link:hover {
+            color: var(--lavender);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-lavender);
+            font-size: 1.6rem;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Disclaimer Hero Section */
+        .disclaimer-hero {
+            position: relative;
+            height: 60vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .disclaimer-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-dark);
+            opacity: 0.92;
+            z-index: -1;
+        }
+
+        .disclaimer-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+        }
+
+        .disclaimer-content {
+            max-width: 900px;
+            padding: 0 20px;
+            z-index: 2;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .disclaimer-heading {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2.4px;
+            text-shadow: 0 0 20px rgba(74, 30, 145, 0.5);
+        }
+
+        .disclaimer-subheading {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            color: var(--light-lavender);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Disclaimer Content Section */
+        .disclaimer-section {
+            padding: 80px 0;
+            background-color: var(--midnight);
+        }
+
+        .disclaimer-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--royal-blue);
+            padding: 50px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-dark);
+            border: 1px solid rgba(74, 30, 145, 0.15);
+        }
+
+        .disclaimer-intro {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .disclaimer-intro p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .disclaimer-points {
+            margin-bottom: 40px;
+        }
+
+        .disclaimer-point {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(139, 95, 191, 0.2);
+        }
+
+        .disclaimer-point:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .disclaimer-point h3 {
+            color: var(--lavender);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .disclaimer-point h3 i {
+            margin-right: 15px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .disclaimer-point p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .disclaimer-point ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .disclaimer-point ul li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .disclaimer-point ul li::before {
+            content: '•';
+            color: var(--lavender);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .disclaimer-acknowledgement {
+            background: rgba(74, 30, 145, 0.1);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-top: 40px;
+            border-left: 4px solid var(--violet);
+        }
+
+        .disclaimer-acknowledgement h4 {
+            color: var(--lavender);
+            margin-bottom: 15px;
+        }
+
+        .disclaimer-acknowledgement p {
+            line-height: 1.8;
+        }
+
+        .last-updated {
+            text-align: center;
+            margin-top: 40px;
+            font-style: italic;
+            color: rgba(216, 191, 216, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Floating Animation Elements */
+        .floating-items {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .floating-item {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: floatAnimation 18s infinite linear;
+        }
+
+        .floating-item:nth-child(1) {
+            top: 22%;
+            left: 12%;
+            width: 34px;
+            height: 34px;
+            animation-duration: 22s;
+        }
+
+        .floating-item:nth-child(2) {
+            top: 62%;
+            left: 82%;
+            width: 18px;
+            height: 18px;
+            animation-duration: 28s;
+            animation-delay: 2.5s;
+        }
+
+        .floating-item:nth-child(3) {
+            top: 42%;
+            left: 64%;
+            width: 28px;
+            height: 28px;
+            animation-duration: 20s;
+            animation-delay: 1.2s;
+        }
+
+        .floating-item:nth-child(4) {
+            top: 72%;
+            left: 32%;
+            width: 22px;
+            height: 22px;
+            animation-duration: 25s;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-24px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--royal-blue);
+            color: var(--light-lavender);
+            padding: 70px 0 36px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100' opacity='0.04'><defs><pattern id='lines' width='10' height='10' patternUnits='userSpaceOnUse'><line x1='0' y1='0' x2='10' y2='10' stroke='%234A1E91' stroke-width='0.5' /></pattern></defs><rect width='100' height='100' fill='url(%23lines)' /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--lavender);
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--light-lavender);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--lavender);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-lavender);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-primary);
+            color: var(--midnight);
+            transform: translateY(-3px);
+        }
+
+        .legal-notice {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--light-lavender);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-lavender);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 968px) {
+            .nav-menu {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .disclaimer-heading {
+                font-size: 2.5rem;
+            }
+            
+            .disclaimer-subheading {
+                font-size: 1.1rem;
+            }
+            
+            .disclaimer-container {
+                padding: 30px 20px;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--royal-blue);
+                width: 100%;
+                height: 100vh;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+                padding: 100px 0 30px;
+                gap: 0;
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 18px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .floating-item {
+                display: none;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        /* Override heading for Terms page */
+        .disclaimer-heading {
+            content: none;
+        }
+        .terms-heading {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2.4px;
+            text-shadow: 0 0 20px rgba(74, 30, 145, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Age Notice -->
+    <div class="age-notice">
+        <div class="container">
+            <p>GRIMNORA.XYZ IS A VIRTUAL SOCIAL CLUB - YOU MUST BE 18+ TO ACCESS OUR CONTENT</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-img"><i class="fas fa-crown"></i></div>
+                GRIMNORA.XYZ
+            </a>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="play.html" class="nav-link">Enter Now</a></li>
+                <li><a href="disclaimer.html" class="nav-link">Disclaimer</a></li>
+                <li><a href="terms.html" class="nav-link active">Terms</a></li>
+                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Terms Hero Section -->
+    <section class="disclaimer-hero">
+        <div class="disclaimer-background"></div>
+        <div class="floating-items">
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+        </div>
+        <div class="disclaimer-content">
+            <h1 class="terms-heading">Terms of Service</h1>
+            <p class="disclaimer-subheading">Read the rules, obligations, and rights when using Grimnora.xyz’s premium virtual social experiences.</p>
+        </div>
+    </section>
+
+    <!-- Terms Content Section -->
+    <section class="disclaimer-section">
+        <div class="container">
+            <div class="disclaimer-container">
+                <div class="disclaimer-intro">
+                    <p>Welcome to Grimnora.xyz. By accessing or using our website, you agree to be bound by the following Terms of Service. Please read these carefully before using our platform.</p>
+                </div>
+
+                <div class="disclaimer-points">
+                    <div class="disclaimer-point">
+                        <h3><i class="fas fa-user-check"></i> Acceptance of Terms</h3>
+                        <p>By using Grimnora.xyz, you acknowledge that you have read, understood, and agree to comply with these Terms of Service and all applicable laws and regulations.</p>
+                    </div>
+
+                    <div class="disclaimer-point">
+                        <h3><i class="fas fa-users"></i> Eligibility</h3>
+                        <p>You must be at least 18 years old to use our services. By using the platform, you confirm that you meet this requirement.</p>
+                    </div>
+
+                    <div class="disclaimer-point">
+                        <h3><i class="fas fa-user-shield"></i> User Responsibilities</h3>
+                        <p>Users agree not to:</p>
+                        <ul>
+                            <li>Violate any applicable laws or regulations.</li>
+                            <li>Post harmful, offensive, or illegal content.</li>
+                            <li>Attempt unauthorized access to our systems or services.</li>
+                        </ul>
+                    </div>
+
+                    <div class="disclaimer-point">
+                        <h3><i class="fas fa-file-contract"></i> Intellectual Property</h3>
+                        <p>All content, design, and materials on Grimnora.xyz are protected by intellectual property laws. You may not reproduce, distribute, or create derivative works without explicit permission.</p>
+                    </div>
+
+                    <div class="disclaimer-point">
+                        <h3><i class="fas fa-ban"></i> Termination of Access</h3>
+                        <p>We reserve the right to suspend or terminate access to our platform at our discretion if users violate these Terms or engage in harmful behavior.</p>
+                    </div>
+
+                    <div class="disclaimer-point">
+                        <h3><i class="fas fa-globe"></i> Third-Party Links</h3>
+                        <p>Grimnora.xyz may include links to external websites. We are not responsible for the content, policies, or practices of any third-party sites.</p>
+                    </div>
+
+                    <div class="disclaimer-point">
+                        <h3><i class="fas fa-gavel"></i> Governing Law</h3>
+                        <p>These Terms are governed by and construed under the laws of our operating jurisdiction, without regard to conflict of law provisions.</p>
+                    </div>
+                </div>
+
+                <div class="disclaimer-acknowledgement">
+                    <h4>Acceptance & Updates</h4>
+                    <p>By continuing to use Grimnora.xyz, you agree to these Terms. We may update these Terms occasionally, and it is your responsibility to review them periodically.</p>
+                </div>
+
+                <div class="last-updated">
+                    <p>Last Updated: September 10, 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <center>  <h5>Grimnora.xyz Commitment: Play Smart, Stay Safe</h5>
+            <div class="responsible-logos">
+                <a href="#" target="_blank">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%230A2E36' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%2317BEBB'>Play Responsibly</text></svg>" alt="Play Responsibly">
+                </a>
+                <a href="#" target="_blank">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%230A2E36' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%2317BEBB'>18+ Only</text></svg>" alt="18+ only">
+                </a>
+                <a href="#" target="_blank">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%230A2E36' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%2317BEBB'>Data Privacy</text></svg>" alt="Data Privacy">
+                </a>
+            </div>
+        </div></center>
+        <br>
+
+    <!-- Footer Section (same as disclaimer) -->
+   <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-column">
+                    <h3 class="footer-logo">Grimnora.xyz</h3>
+                    <p class="footer-description">
+                        Step into next-level social entertainment – immersive virtual experiences, creative expression, and global interactions tailored exclusively for adults.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="play.html">Play Now</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#experiences">Featured Activities</a></li>
+                        <li><a href="index.html#features">Why Choose Us?</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal & Policies -->
+                <div class="footer-column">
+                    <h3>Legal & Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="#">Responsible Entertainment</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li>Email: <a href="mailto:support@grimnora.xyz">support@grimnora.xyz</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Legal Notice -->
+            <div class="legal-notice">
+                <p><strong>Important:</strong> Grimnora.xyz is strictly for audiences aged 18+ only. Content is for entertainment purposes; no gambling or real-money transactions are involved. Play responsibly.</p>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 Grimnora.xyz. Premium Social Entertainment Experiences. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Sticky Header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>
